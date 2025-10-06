@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasky Traky - Task Manager & Progress Tracker</title>
+    <meta name="description" content="Modern task management application with real-time progress tracking. Organize your daily tasks efficiently with an intuitive interface.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <svg xmlns="https://www.w3.org/TR/SVG/" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h1 class="app-title">Tasky Traky</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="sun-icon" xmlns="https://www.w3.org/TR/SVG/" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="https://www.w3.org/TR/SVG/" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2 class="welcome-title">Task Board</h2>
+            <p class="welcome-subtitle">Track your tasks and boost your productivity</p>
+        </section>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon total-icon">
+                    <svg xmlns="https://www.w3.org/TR/SVG/" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Total Tasks</p>
+                    <p class="stat-value" id="totalTasks">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon completed-icon">
+                    <svg xmlns="https://www.w3.org/TR/SVG/" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Completed</p>
+                    <p class="stat-value" id="completedTasks">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon pending-icon">
+                    <svg xmlns="https://www.w3.org/TR/SVG/" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Pending</p>
+                    <p class="stat-value" id="pendingTasks">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress and Form Section -->
+        <section class="progress-form-section">
+            <div class="progress-card">
+                <h3 class="section-title">Daily Progress</h3>
+                <div class="progress-circle-container">
+                    <svg class="progress-circle" viewBox="0 0 200 200">
+                        <circle class="progress-circle-bg" cx="100" cy="100" r="85"></circle>
+                        <circle class="progress-circle-fill" id="progressCircle" cx="100" cy="100" r="85"></circle>
+                    </svg>
+                    <div class="progress-text">
+                        <span class="progress-percentage" id="progressPercentage">0%</span>
+                        <span class="progress-label">Complete</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="task-form-card">
+                    <h3 class="section-title">Add New Task</h3>
+                    <form id="taskForm" class="task-form">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            class="task-input" 
+                            placeholder="Enter task"
+                            required
+                        >
+                        <button type="submit" class="add-button">
+                            <svg xmlns="https://www.w3.org/TR/SVG/" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Task
+                        </button>
+                    </form>
+                </div>
+
+                <div class="overall-progress-card">
+                    <h3 class="section-title">Overall Progress</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="progressBar"></div>
+                        </div>
+                    </div>
+                    <p class="progress-description" id="progressDescription">0% of all tasks completed</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Lists -->
+        <section class="task-lists-section">
+            <div class="task-list-container">
+                <h3 class="list-title">
+                    Pending Tasks
+                    <span class="task-count" id="pendingCount">(0)</span>
+                </h3>
+                <div class="task-list" id="pendingTaskList">
+                    <p class="empty-state">No pending tasks. Great job!</p>
+                </div>
+            </div>
+
+            <div class="task-list-container">
+                <h3 class="list-title">
+                    Completed Tasks
+                    <span class="task-count" id="completedCount">(0)</span>
+                </h3>
+                <div class="task-list" id="completedTaskList">
+                    <p class="empty-state">No completed tasks yet.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
